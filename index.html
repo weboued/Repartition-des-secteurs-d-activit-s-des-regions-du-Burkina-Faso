@@ -39,22 +39,197 @@
 
         <link rel="stylesheet" href="./custom_code/custom.css">
         <style>
-        html, body, #map {
+
+        /* =====================================
+           CONFIGURATION GENERALE
+        ====================================== */
+
+        html, body {
             width: 100%;
             height: 100%;
-            padding: 0;
             margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
         }
+
+        body {
+            display: flex;
+            flex-direction: row;
+        }
+
+        /* =====================================
+           PANNEAU LATERAL
+        ====================================== */
+
+        #sidebar {
+            width: 320px;
+            min-width: 320px;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            background: #ffffff;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+            overflow-y: auto;
+            z-index: 2000;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-container img {
+            max-width: 180px;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        .sidebar-content h3 {
+            font-size: 16px;
+            text-align: center;
+            color: #174b35;
+        }
+
+        .sidebar-content h2 {
+            font-size: 21px;
+            color: #174b35;
+        }
+
+        .sidebar-content p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444444;
+        }
+
+        .sidebar-content h4 {
+            font-size: 15px;
+            color: #174b35;
+        }
+
+        .informations {
+            margin-top: 25px;
+            padding-top: 10px;
+            border-top: 1px solid #dddddd;
+        }
+
+        /* =====================================
+           CARTE LEAFLET
+        ====================================== */
+
+        #map {
+            flex: 1;
+            width: auto;
+            min-width: 0;
+            height: 100vh;
+        }
+
+        /* =====================================
+           ADAPTATION AUX PETITS ECRANS
+        ====================================== */
+
+        @media screen and (max-width: 768px) {
+
+            #sidebar {
+                width: 230px;
+                min-width: 230px;
+                padding: 12px;
+            }
+
+            .sidebar-content h2 {
+                font-size: 17px;
+            }
+
+        }
+
         </style>
+
         <title></title>
-    </head>
+    </</head>
     <body>
-        <div id="map">
-            <div id="popup" class="ol-popup">
-                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
-                <div id="popup-content"></div>
+
+        <!-- =====================================
+             PARAMETRES DE PERSONNALISATION
+        ====================================== -->
+
+        <script>
+        const configCarte = {
+            structure: "DIRECTION GENERALE DU DEVELOPPEMENT TERRITORIAL",
+            logo: "images/logo-BF.png",
+            titre: "Répartition des secteurs d’activités au Burkina Faso",
+            description: "Visualisation de la répartition des secteurs d’activités dans chaque régions du Burkina Faso.",
+            zoneEtude: "Burkina Faso",
+            annee: "2026",
+            source: " BNDT2012/IGB ; DGDT 2023",
+            realisation: "DGDT_2026"
+        };
+        </script>
+
+        <!-- =====================================
+             PANNEAU LATERAL
+        ====================================== -->
+
+        <aside id="sidebar">
+
+            <div class="logo-container">
+                <img id="logoCarte" src="" alt="Logo de la structure">
             </div>
-        </div>
+
+            <div class="sidebar-content">
+
+                <h3 id="nomStructure"></h3>
+
+                <hr>
+
+                <h2 id="titreCarte"></h2>
+
+                <p id="descriptionCarte"></p>
+
+                <div class="informations">
+                    <h4>Informations générales</h4>
+
+                    <p><strong>Zone d'étude :</strong> <span id="zoneEtude"></span></p>
+
+                    <p><strong>Année :</strong> <span id="anneeCarte"></span></p>
+
+                    <p><strong>Source des données :</strong> <span id="sourceCarte"></span></p>
+
+                    <p><strong>Réalisation :</strong> <span id="realisationCarte"></span></p>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- =====================================
+             CONTENEUR DE LA CARTE
+        ====================================== -->
+
+        <div id="map"></div>
+
+        <script>
+        // Affichage automatique des informations
+        document.getElementById("logoCarte").src = configCarte.logo;
+        document.getElementById("nomStructure").textContent = configCarte.structure;
+        document.getElementById("titreCarte").textContent = configCarte.titre;
+        document.getElementById("descriptionCarte").textContent = configCarte.description;
+        document.getElementById("zoneEtude").textContent = configCarte.zoneEtude;
+        document.getElementById("anneeCarte").textContent = configCarte.annee;
+        document.getElementById("sourceCarte").textContent = configCarte.source;
+        document.getElementById("realisationCarte").textContent = configCarte.realisation;
+        </script>
+/* =====================================
+           ACTUALISATION DE LA CARTE LEAFLET
+        ====================================== */
+
+        setTimeout(function () {
+            map.invalidateSize(true);
+        }, 300);
+
+        window.addEventListener('resize', function () {
+            map.invalidateSize(true);
+        });
+
         <script src="resources/qgis2web_expressions.js"></script>
 <script src="resources/proj4.js"></script>
         <script>proj4.defs('EPSG:32630','+proj=utm +zone=30 +datum=WGS84 +units=m +no_defs');</script>
