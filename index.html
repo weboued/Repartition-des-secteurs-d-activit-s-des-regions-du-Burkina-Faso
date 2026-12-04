@@ -218,17 +218,7 @@
         document.getElementById("sourceCarte").textContent = configCarte.source;
         document.getElementById("realisationCarte").textContent = configCarte.realisation;
         </script>
-/* =====================================
-           ACTUALISATION DE LA CARTE LEAFLET
-        ====================================== */
 
-        setTimeout(function () {
-            map.invalidateSize(true);
-        }, 300);
-
-        window.addEventListener('resize', function () {
-            map.invalidateSize(true);
-        });
 
         <script src="resources/qgis2web_expressions.js"></script>
 <script src="resources/proj4.js"></script>
